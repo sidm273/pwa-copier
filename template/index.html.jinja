@@ -1,7 +1,8 @@
+{% set root_path = "." -%}
 <!doctype html>
 <!--
 ################
-Created by: Crush:gpt-6.1-sol:default
+Changed by: Crush:gpt-6.1-sol:default
 HUMAN VERIFICATION: lgtm
 ################
 -->
@@ -11,8 +12,8 @@ HUMAN VERIFICATION: lgtm
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ description | e }}">
   <title>{{ name | e }}</title>
-  <link rel="stylesheet" href="{{ css_dir }}/simple.css">
-  <link rel="stylesheet" href="{{ css_dir }}/custom.css">
+  <link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/simple.css">
+  <link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/custom.css">
   <link rel="icon" href="./favicon.ico">
   <link rel="icon" href="{{ icons_dir }}/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ icons_dir }}/apple-touch-icon.png">

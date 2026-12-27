@@ -1,6 +1,6 @@
 /*
 ################
-Created by: Crush:gpt-6.1-sol:default
+Changed by: Crush:gpt-6.1-sol:default
 HUMAN VERIFICATION: lgtm
 ################
 */
@@ -17,7 +17,7 @@ HUMAN VERIFICATION: lgtm
   --preformatted: #ccc;
   --disabled: #111;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
     --bg: #fff;
