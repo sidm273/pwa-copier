@@ -1,0 +1,25 @@
+name: Deploy dummy PWA to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Build and deploy dummy PWA
+        id: pages
+        uses: sidm273/actions/gh_pages@b74e3db0ab91f9fdefc7cbfe6fc65f71345dd771
+        with:
+          script_path: scripts/pwa_build.py
+          artifacts_dir: _site

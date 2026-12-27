@@ -22,3 +22,7 @@ install_deps:
     brew install agent-browser playwright-cli
     agent-browser install
     playwright-cli install-browser
+
+# Lint workflow
+_zizmor:
+    uvx zizmor --gh-token $(gh auth token) .github/workflows/gh_pages.yml
