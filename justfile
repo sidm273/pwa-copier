@@ -3,7 +3,7 @@ default:
 
 # Serve the generated PWA to the user.
 serve port="8765" directory="_site":
-    just render
+    just generate {{ quote(directory) }}
     python3 -m http.server {{ quote(port) }} --bind 127.0.0.1 --directory {{ quote(directory) }}
 
 # Generate template into directory.
