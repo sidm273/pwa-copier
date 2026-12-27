@@ -15,6 +15,14 @@ generate directory="_site":
 browser browser="webkit" url="http://127.0.0.1:8765":
     playwright-cli --session=pwa-template open {{ quote(url) }} --browser={{ quote(browser) }}
 
+# Check desktop layouts
+test-browser browser="webkit" url="http://127.0.0.1:8765/":
+    uv run scripts/test_browser.py {{ quote(url) }} --browser {{ quote(browser) }}
+
+# Check iPhone 15 layouts in WebKit.
+test-iphone url="http://127.0.0.1:8765/":
+    uv run scripts/test_browser.py {{ quote(url) }} --browser webkit --device "iPhone 15"
+
 # Install dependencies on new machine
 install_deps:
     #!/usr/bin/env bash
