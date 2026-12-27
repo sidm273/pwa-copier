@@ -1,0 +1,30 @@
+{
+  "short_name": {{ short_name | tojson }},
+  "name": {{ name | tojson }},
+  "description": {{ description | tojson }},
+  "lang": "en",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": {{ (icons_dir ~ "/android-chrome-192x192.png") | tojson }},
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": {{ (icons_dir ~ "/android-chrome-512x512.png") | tojson }},
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": {{ theme_color | tojson }},
+  "background_color": {{ background_color | tojson }},
+  "orientation": "any"
+}

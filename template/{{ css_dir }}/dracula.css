@@ -1,0 +1,57 @@
+/*
+* Dracula is a universal dark theme.
+* Specification: https://draculatheme.com/spec
+*/
+:root {
+  color-scheme: dark;
+  /* Dracula core colors */
+  --background: #282a36;
+  --background-dark: #21222c;
+  --current-line: #6272a4;
+  --selection: #44475a;
+  --foreground: #f8f8f2;
+  --comment: #6272a4;
+  --red: #ff5555;
+  --orange: #ffb86c;
+  --yellow: #f1fa8c;
+  --green: #50fa7b;
+  --cyan: #8be9fd;
+  --purple: #bd93f9;
+  --pink: #ff79c6;
+  /* Dracula UI specific colors */
+  --ui-floating-interactive: #343746;
+  --ui-bg-lighter: #424450;
+  --ui-bg-light: #343746;
+  --ui-bg-dark: #21222c;
+  --ui-bg-darker: #191a21;
+  /* Functional colors */
+  --func-red: #de5735;
+  --func-orange: #a39514;
+  --func-green: #089108;
+  --func-cyan: #0081d6;
+  --func-purple: #815cd6;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #fffbeb;
+    --background-dark: #ceccc0;
+    --current-line: #6c664b;
+    --selection: #cfcfde;
+    --foreground: #1f1f1f;
+    --comment: #6c664b;
+    --red: #cb3a2a;
+    --orange: #a34d14;
+    --yellow: #846e15;
+    --green: #14710a;
+    --cyan: #036a96;
+    --purple: #644ac9;
+    --pink: #a3144d;
+    --ui-floating-interactive: #efeddc;
+    --ui-bg-lighter: #ece9df;
+    --ui-bg-light: #dedccf;
+    --ui-bg-dark: #ceccc0;
+    --ui-bg-darker: #bcbab3;
+  }
+}

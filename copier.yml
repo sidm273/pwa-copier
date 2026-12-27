@@ -1,0 +1,43 @@
+_subdirectory: template
+name:
+  type: str
+  help: A cool name for your PWA.
+  default: My PWA Tool
+short_name:
+  type: str
+  help: A short name for the installed PWA.
+  default: "{{ name }}"
+  validator: >-
+    {% if short_name | length > 12 %} Must be 12 characters or fewer. {% endif %}
+description:
+  type: str
+  help: Brief description of your PWA.
+  default: An offline PWA.
+copyright_holder:
+  type: str
+  help: Person or organization that owns the generated project
+copyright_year:
+  type: int
+  help: Copyright year
+  default: "{{ '%Y' | strftime | int }}"
+theme_color:
+  type: str
+  help: Browser interface color.
+  default: "#2b2b2b"
+background_color:
+  type: str
+  help: Launcher background color.
+  default: "#212121"
+icons_dir:
+  type: path
+  help: Directory for PNG and SVG icons, relative to the project root. favicon.ico still needs to be at project root.
+  default: ./public/icons
+css_dir:
+  type: path
+  help: Directory for CSS assets, relative to the project root
+  default: ./public/css
+js_dir:
+  type: path
+  help: Directory for JS scripts, relative to the project root
+  default: ./public/js
+# https://copier.readthedocs.io/en/stable/configuring/

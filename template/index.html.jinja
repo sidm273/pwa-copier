@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+################
+Created by: Crush:gpt-6.1-sol:default
+HUMAN VERIFICATION: lgtm
+################
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ description | e }}">
+  <title>{{ name | e }}</title>
+  <link rel="stylesheet" href="{{ css_dir }}/simple.css">
+  <link rel="stylesheet" href="{{ css_dir }}/custom.css">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="icon" href="{{ icons_dir }}/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ icons_dir }}/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+</head>
+<body>
+  <header>
+    <h1>{{ name | e }}</h1>
+    <p>{{ description | e }}</p>
+  </header>
+  <main>
+    <ul class="cards" role="list">
+      <li>
+        <article>
+          <h2>CSS test</h2>
+          <p>Preview common HTML elements with the shared stylesheet.</p>
+          <a class="button" href="./test/index.html">Open CSS test</a>
+        </article>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
