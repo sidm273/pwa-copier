@@ -1,2 +1,4 @@
 .agents/
 drafts
+# build artifacts.
+_site

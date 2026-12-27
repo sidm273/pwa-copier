@@ -10,7 +10,7 @@ HUMAN VERIFICATION: lgtm
   pages and GitHub Pages.
 - Use `just --list` for common commands. Put reusable commands in `justfile`,
   not here.
-- After changes, run `just test-template`. Use `just browser` for WebKit or
+- After changes, use `just serve`. Then you can use `just browser` for WebKit or
   `just browser chrome` for Chromium.
 - Check the home and test pages in both themes at 320, 375, 768, and 1440 px.
   Report overflow and browser errors; do not claim unchecked results.

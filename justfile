@@ -1,33 +1,19 @@
-################
-# Changed by: Crush:gpt-6.1-sol:default
-# HUMAN VERIFICATION: lgtm
-################
-
 default:
-    just --list
+    just --choose
 
-# Serve the template files locally.
-serve port="8765" directory="template":
+# Serve the generated PWA to the user.
+serve port="8765" directory="_site":
+    just render
     python3 -m http.server {{ quote(port) }} --bind 127.0.0.1 --directory {{ quote(directory) }}
 
-# Render the current template into a new directory.
-render directory:
-    copier copy --defaults --data name="Test PWA" --data short_name="Test PWA" --data description="Temporary test project." --data copyright_holder="Test" --data copyright_year=2026 . {{ quote(directory) }}
+# Generate template into directory.
+generate directory="_site":
+    rm --recursive --force {{ quote(directory) }}
+    uv run scripts/pwa_build.py --artifacts-dir {{ quote(directory) }}
 
 # Open a separate browser session for local checks.
 browser browser="webkit" url="http://127.0.0.1:8765":
     playwright-cli --session=pwa-template open {{ quote(url) }} --browser={{ quote(browser) }}
-
-# Generate a temporary project from the template for testing.
-test-template:
-    #!/usr/bin/env bash
-    set -o errexit -o nounset -o pipefail
-    output_dir=$(mktemp -d "${TMPDIR:-/tmp}/pwa-tools-template.XXXXXX")
-    trap 'rm -rf "$output_dir"' EXIT
-    just render "$output_dir"
-    printf 'Generated test project at %s\n' "$output_dir"
-    find "$output_dir" -maxdepth 2 -type f -print | sort
-    just serve 8765 "$output_dir"
 
 # Install dependencies on new machine
 install_deps:
