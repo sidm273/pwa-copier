@@ -32,6 +32,7 @@ def build(*, artifacts_dir: Path = Path("_site")) -> None:
         str(ROOT),
         artifacts_dir,
         defaults=True,
+        vcs_ref="HEAD",  # needed for local development.
         data={
             "name": "PWA Tools Demo",
             "short_name": "PWA Demo",
@@ -39,33 +40,8 @@ def build(*, artifacts_dir: Path = Path("_site")) -> None:
             "copyright_holder": "PWA tools template contributors",
         },
     )
-    _export_marimo(artifacts_dir=artifacts_dir)
-    _gen_auto_index(artifacts_dir=artifacts_dir)
-
-
-def _export_marimo(artifacts_dir: Path) -> None:
     subprocess.run(
-        ["uv", "run", "scripts/marimo_export.py", "--output-dir", "."],
-        cwd=artifacts_dir,
-        check=True,
-    )
-
-
-def _gen_auto_index(artifacts_dir: Path) -> None:
-    subprocess.run(
-        [
-            "uv",
-            "run",
-            "scripts/gen_auto_index.py",
-            "--sections.test",
-            "test",
-            "--sections.apps",
-            "apps",
-            "--sections.notebooks",
-            "notebooks",
-        ],
-        cwd=artifacts_dir,
-        check=True,
+        ["uv", "run", "scripts/build.py"], cwd=artifacts_dir, check=True
     )
 
 
