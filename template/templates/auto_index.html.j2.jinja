@@ -1,0 +1,47 @@
+{% set root_path = "." -%}
+<!doctype html>
+<!--
+################
+Changed by: Crush:gpt-6.1-sol:default
+HUMAN VERIFICATION: lgtm
+################
+-->
+<!--
+This template is used twice!
+First run with copier, processes blocks other than in main.
+Second run, this acts like a regular jinja template processed by python.
+-->
+<html lang="en">
+<head>
+  {% include "template/head.html" %}
+  <title>{{ name | e }}</title>
+</head>
+<body>
+  <header>
+    <h1>{{ name | e }}</h1>
+    <p>{{ description | e }}</p>
+  </header>
+  <main>
+    {% raw %}{% for name, paths in sections.items() %}
+    {% if paths %}
+    <section>
+      <h2>{{ name }}</h2>
+      <ul class="cards" role="list">
+        {% for page in paths %}
+        <li>
+          <article>
+            <h3>{{ page.title }}</h3>
+            {% if page.description %}
+            <p>{{ page.description }}</p>
+            {% endif %}
+            <a class="button" href="{{ page.path }}">Open {{ page.title }}</a>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}{% endraw %}
+  </main>
+</body>
+</html>
