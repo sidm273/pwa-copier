@@ -9,6 +9,7 @@
 # ///
 """Build a dummy PWA using template."""
 
+import subprocess
 from pathlib import Path
 
 from copier import run_copy
@@ -37,6 +38,15 @@ def build(*, artifacts_dir: Path = Path("_site")) -> None:
             "description": "Demo generated from the PWA tools template.",
             "copyright_holder": "PWA tools template contributors",
         },
+    )
+    _gen_auto_index(artifacts_dir=artifacts_dir)
+
+
+def _gen_auto_index(artifacts_dir: Path):
+    subprocess.run(
+        ["uv", "run", "scripts/gen_auto_index.py"],
+        cwd=artifacts_dir,
+        check=True,
     )
 
 
