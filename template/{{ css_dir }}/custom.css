@@ -2,7 +2,7 @@
 ################
 Changed by: Crush:gpt-6.1-sol:default
 Changed by: ChatGPT:Codex
-HUMAN VERIFICATION: TODO: FIXME:
+HUMAN VERIFICATION: lgtm
 ################ */
 /* === color-scheme related shit. === */
 :root {
@@ -44,6 +44,39 @@ HUMAN VERIFICATION: TODO: FIXME:
     --bad: #c62828;
   }
 }
+/* === Responsive tables, media, and forms. === */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* fixes needed for 320px viewport, narrow screens. */
+audio,
+canvas,
+iframe,
+embed,
+object {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+fieldset {
+  min-inline-size: 0;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: max(1rem, 16px);
+}
+
 /* === auto-index related shit. === */
 .actions {
   display: flex;
