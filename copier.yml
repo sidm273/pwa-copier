@@ -5,8 +5,8 @@ name:
   default: My PWA Tool
 short_name:
   type: str
-  help: A short name for the installed PWA.
-  default: "{{ name }}"
+  help: A short name for the installed PWA (12 characters or fewer).
+  default: "mypwa"
   validator: >-
     {% if short_name | length > 12 %} Must be 12 characters or fewer. {% endif %}
 description:
@@ -15,7 +15,8 @@ description:
   default: An offline PWA.
 copyright_holder:
   type: str
-  help: Person or organization that owns the generated project
+  help: Person or organization name for the license copyright notice.
+  placeholder: Jane Doe or Acme Inc.
 copyright_year:
   type: int
   help: Copyright year

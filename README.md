@@ -5,6 +5,12 @@
 **Not Minimal**, _barely_ practical and opinionated copier template for
 Progressive Web Apps.
 
+## Basic usage
+
+```sh
+uvx copier copy --vcs-ref HEAD https://github.com/sidm273/pwa_tools_template.git my-pwa
+```
+
 ## AI Usage
 
 - I am not a web developer (thankfully). AI agents have helped me with parts of
