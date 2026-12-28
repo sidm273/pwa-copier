@@ -5,7 +5,7 @@
 ################
 # /// script
 # requires-python = ">=3.14"
-# dependencies = ["playwright", "cyclopts", "pydantic>=2", "rich"]
+# dependencies = ["playwright==1.66.1", "cyclopts", "pydantic>=2", "rich"]
 # ///
 """Check a served site's layout and assets in both themes.
 
