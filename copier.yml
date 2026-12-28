@@ -15,8 +15,9 @@ description:
   default: An offline PWA.
 copyright_holder:
   type: str
-  help: Person or organization name for the license copyright notice.
+  help: Copyright holder's name.
   placeholder: Jane Doe or Acme Inc.
+  default: John Doe.
 copyright_year:
   type: int
   help: Copyright year

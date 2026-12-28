@@ -40,6 +40,8 @@ def _gen_auto_index(artifacts_dir: Path) -> None:
             str(ROOT / "scripts/gen_auto_index.py"),
             "--template-path",
             str(ROOT / "templates/auto_index.html.j2"),
+            "--output-path",
+            str(ROOT / "index.html"),
             "--sections.test",
             "test",
             "--sections.apps",
