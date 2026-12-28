@@ -59,3 +59,5 @@ I have used code from the following projects in this repository.
 - [simonw/tools](https://tools.simonwillison.net/) got me interested in this
   domain back again. Also apple being an asshole about requiring a $100/year
   developer account for deploying to App store contributed significantly.
+- [Eruda](https://eruda.liriliri.io/): Debug console for mobile browsers. Might
+  use in future.
