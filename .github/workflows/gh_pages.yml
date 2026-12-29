@@ -1,4 +1,4 @@
-name: Deploy dummy PWA to GitHub Pages
+name: Deploy example PWA to GitHub Pages
 on:
   push:
     branches: [main]
@@ -17,7 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - name: Build and deploy dummy PWA
+      - name: Build and deploy example PWA
         id: pages
         uses: sidm273/actions/gh_pages@b74e3db0ab91f9fdefc7cbfe6fc65f71345dd771
         with:

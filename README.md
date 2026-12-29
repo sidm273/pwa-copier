@@ -1,4 +1,4 @@
-# PWA tools template
+# pwa-copier
 
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-purple.json)](https://github.com/copier-org/copier)
 
@@ -8,7 +8,7 @@ Progressive Web Apps.
 ## Basic usage
 
 ```sh
-uvx copier copy --vcs-ref HEAD https://github.com/sidm273/pwa_tools_template.git my-pwa
+uvx copier copy --vcs-ref HEAD https://github.com/sidm273/pwa-copier.git my-pwa
 ```
 
 ## AI Usage
