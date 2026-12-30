@@ -1,0 +1,61 @@
+/*
+################
+# Created by: ChatGPT
+# HUMAN VERIFICATION: lgtm
+################
+*/
+/* Marimo 0.26.1: this stylesheet also loads inside widget shadow roots. */
+@media (max-width: 1023px) {
+  .mo-label {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Let Marimo's existing table scroller contain wide columns. */
+  :host(marimo-table) .mo-label {
+    width: 100%;
+  }
+
+  :host(marimo-table) [part="table-wrapper"] > :first-child {
+    overflow-x: auto;
+  }
+
+  /* Keep canvas pixels aligned with pointer coordinates. */
+  :host(marimo-anywidget) .contents > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  :host(marimo-anywidget) .paint-container {
+    box-sizing: content-box;
+  }
+
+  :host(marimo-anywidget) .paint-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .output :is(img, figure, audio, video, iframe) {
+    max-width: 100%;
+  }
+}
+
+@media (any-pointer: coarse) {
+  /* Safari zooms in on editable fields with fonts smaller than 16px. */
+  input:is([type="text"], [type="password"], [type="email"], [type="url"]),
+  select,
+  textarea,
+  [contenteditable="true"][role="spinbutton"] {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :host(marimo-text) input,
+  :host(marimo-dropdown) select,
+  :host(marimo-number) [data-testid="marimo-plugin-number-input"] > div,
+  :host(marimo-date) [role="group"],
+  :host(marimo-datetime) [role="group"] {
+    min-height: 44px;
+  }
+}
