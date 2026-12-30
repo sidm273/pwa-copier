@@ -42,4 +42,12 @@ js_dir:
   type: path
   help: Directory for JS scripts, relative to the project root
   default: ./public/js
+tools_dir:
+  type: path
+  help: Directory for html tools, relative to the project root. Each tool gets its own directory.
+  default: ./tools/
+mo_apps_dir:
+  type: path
+  help: Directory for marimo notebooks, relative to the project root. Each notebook is a python file with a shared `{mo_apps_dir}/public` directory.
+  default: ./marimo_apps/
 # https://copier.readthedocs.io/en/stable/configuring/

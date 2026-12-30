@@ -1,0 +1,75 @@
+# Repository instructions
+
+## Commands and scope
+
+- Keep reusable commands in `justfile`. Use `just --list` to discover them.
+- Read the existing build scripts and nearby tools before making changes.
+- Edit source files, **never** generated HTML or build output.
+- **Always** keep changes limited to the requested tool and the shared code it
+  needs.
+
+## Tool architecture
+
+Support two types of tools.
+
+### HTML+CSS+JS tools
+
+- Plain HTML5 only.
+- Always copy `templates/starter.html` into `{{ tools_dir }}` as a single HTML
+  file. Replace all `[[]]` placeholders in the new file before adding anything
+  new. Do not change the shared starter.
+- Use existing styles first. Put any required CSS overrides in the following
+  inline style block.
+
+```css
+<style id="agent-custom-css">
+
+</style>
+```
+
+- You can only write inline vanilla JavaScript by **adhering** to the following
+  template.
+
+```js
+<script id="agent-custom-js">
+// JavaScript
+</script>
+```
+
+- **Never use react or other JavaScript frameworks**.
+- When useful, search GitHub for existing reference implementations before
+  building a new tool. Common sources are listed in
+  <https://raw.githubusercontent.com/sidm273/pwa-copier/refs/heads/main/README.md>
+
+### Marimo apps
+
+- Tools are written in python (with user preferred dependencies).
+- They run in WASM and marimo provides the frontend and runtime based on
+  pyiodide.
+- Place them in `{{ mo_apps_dir }}` as a single standalone python script. Follow
+  any relevant python and marimo agents skills for working on this task.
+
+## Offline behavior and dependencies
+
+- A service worker is provided `sw.js`.
+- Each tool's core function must work offline after its first successful load.
+- Verify that any new modules and dependencies are covered by the `CDN_HOSTS` in
+  the service worker/cache behavior. Inform the user if update is needed after
+  testing that the fix works.
+- For marimo, check WASM package compatibility and runtime/package availability
+  offline.
+- `debug/` provides a way to debug any service worker related issues. Use that
+  instead of writing new scripts.
+
+## Verification
+
+- Test core logic, invalid input, and relevant edge cases for a new tool.
+- After UI changes, run `just serve`, then `just test-browser`,
+  `just test-browser chromium`, and `just test-iphone` when those recipes exist.
+  Use `just browser` for interactive checks when available.
+
+## Development sessions
+
+- Keep local servers running in the background. Do not wait on them in chat.
+- Stop a server only when asked. Keep the browser session open unless asked to
+  close it.

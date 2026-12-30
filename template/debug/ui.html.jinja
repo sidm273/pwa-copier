@@ -1,38 +1,11 @@
 {% set root_path = ".." -%}
-<!doctype html>
-<!--
-################
-Changed by: Crush:gpt-6.1-sol:default
-HUMAN VERIFICATION: lgtm
-################
--->
-<!--
-Copyright (c) Chris Bracco
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-of the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->
+<!DOCTYPE html>
 <html lang="en">
   <head>
     {% include "includes/head.html.jinja" %}
-    <title>HTML5 Test Page</title>
+    <title>HTML5 UI Elements Test Page | {{ name | e }}</title>
+    <meta name="description"
+          content="HTML5 UI Elements Test Page for {{ name | e }}" />
   </head>
   <body>
     <div id="top" role="document">
@@ -93,7 +66,9 @@ SOFTWARE.
       </nav>
       <main>
         <section id="text">
-          <header><h1>Text</h1></header>
+          <header>
+            <h1>Text</h1>
+          </header>
           <article id="text__headings">
             <header>
               <h2>Headings</h2>
@@ -111,7 +86,9 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__paragraphs">
-            <header><h2>Paragraphs</h2></header>
+            <header>
+              <h2>Paragraphs</h2>
+            </header>
             <div>
               <p>
                 A paragraph (from the Greek paragraphos, “to write beside” or
@@ -127,12 +104,16 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__lists">
-            <header><h2>Lists</h2></header>
+            <header>
+              <h2>Lists</h2>
+            </header>
             <div>
               <h3>Definition list</h3>
               <dl>
                 <dt>Definition List Title</dt>
-                <dd>This is a definition list division.</dd>
+                <dd>
+                  This is a definition list division.
+                </dd>
               </dl>
               <h3>Ordered List</h3>
               <ol type="1">
@@ -208,7 +189,9 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__blockquotes">
-            <header><h2>Blockquotes</h2></header>
+            <header>
+              <h2>Blockquotes</h2>
+            </header>
             <div>
               <blockquote>
                 <p>
@@ -229,7 +212,9 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__details">
-            <header><h2>Details / Summary</h2></header>
+            <header>
+              <h2>Details / Summary</h2>
+            </header>
             <details>
               <summary>Expand for details</summary>
               <p>
@@ -244,13 +229,19 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__address">
-            <header><h2>Address</h2></header>
+            <header>
+              <h2>Address</h2>
+            </header>
             <address>
               Written by
-              <a href="mailto:webmaster@example.com">Jon Doe</a>.<br />
-              Visit us at:<br />
-              Example.com<br />
-              Box 564, Disneyland<br />
+              <a href="mailto:webmaster@example.com">Jon Doe</a>.
+              <br />
+              Visit us at:
+              <br />
+              Example.com
+              <br />
+              Box 564, Disneyland
+              <br />
               USA
             </address>
             <footer>
@@ -258,7 +249,9 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__hr">
-            <header><h2>Horizontal rules</h2></header>
+            <header>
+              <h2>Horizontal rules</h2>
+            </header>
             <div>
               <hr />
             </div>
@@ -267,68 +260,75 @@ SOFTWARE.
             </footer>
           </article>
           <article id="text__tables">
-            <header><h2 id="table-heading">Tabular data</h2></header>
-            <div class="table-scroll" role="region" aria-labelledby="table-heading" tabindex="0">
-            <table>
-              <caption>
-                Table Caption
-              </caption>
-              <thead>
-                <tr>
-                  <th>Table Heading 1</th>
-                  <th>Table Heading 2</th>
-                  <th>Table Heading 3</th>
-                  <th>Table Heading 4</th>
-                  <th>Table Heading 5</th>
-                </tr>
-              </thead>
-              <tfoot>
-                <tr>
-                  <th>Table Footer 1</th>
-                  <th>Table Footer 2</th>
-                  <th>Table Footer 3</th>
-                  <th>Table Footer 4</th>
-                  <th>Table Footer 5</th>
-                </tr>
-              </tfoot>
-              <tbody>
-                <tr>
-                  <td>Table Cell 1</td>
-                  <td>Table Cell 2</td>
-                  <td>Table Cell 3</td>
-                  <td>Table Cell 4</td>
-                  <td>Table Cell 5</td>
-                </tr>
-                <tr>
-                  <td>Table Cell 1</td>
-                  <td>Table Cell 2</td>
-                  <td>Table Cell 3</td>
-                  <td>Table Cell 4</td>
-                  <td>Table Cell 5</td>
-                </tr>
-                <tr>
-                  <td>Table Cell 1</td>
-                  <td>Table Cell 2</td>
-                  <td>Table Cell 3</td>
-                  <td>Table Cell 4</td>
-                  <td>Table Cell 5</td>
-                </tr>
-                <tr>
-                  <td>Table Cell 1</td>
-                  <td>Table Cell 2</td>
-                  <td>Table Cell 3</td>
-                  <td>Table Cell 4</td>
-                  <td>Table Cell 5</td>
-                </tr>
-              </tbody>
-            </table>
+            <header>
+              <h2 id="table-heading">Tabular data</h2>
+            </header>
+            <div class="table-scroll"
+                 role="region"
+                 aria-labelledby="table-heading"
+                 tabindex="0">
+              <table>
+                <caption>
+                  Table Caption
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Table Heading 1</th>
+                    <th>Table Heading 2</th>
+                    <th>Table Heading 3</th>
+                    <th>Table Heading 4</th>
+                    <th>Table Heading 5</th>
+                  </tr>
+                </thead>
+                <tfoot>
+                  <tr>
+                    <th>Table Footer 1</th>
+                    <th>Table Footer 2</th>
+                    <th>Table Footer 3</th>
+                    <th>Table Footer 4</th>
+                    <th>Table Footer 5</th>
+                  </tr>
+                </tfoot>
+                <tbody>
+                  <tr>
+                    <td>Table Cell 1</td>
+                    <td>Table Cell 2</td>
+                    <td>Table Cell 3</td>
+                    <td>Table Cell 4</td>
+                    <td>Table Cell 5</td>
+                  </tr>
+                  <tr>
+                    <td>Table Cell 1</td>
+                    <td>Table Cell 2</td>
+                    <td>Table Cell 3</td>
+                    <td>Table Cell 4</td>
+                    <td>Table Cell 5</td>
+                  </tr>
+                  <tr>
+                    <td>Table Cell 1</td>
+                    <td>Table Cell 2</td>
+                    <td>Table Cell 3</td>
+                    <td>Table Cell 4</td>
+                    <td>Table Cell 5</td>
+                  </tr>
+                  <tr>
+                    <td>Table Cell 1</td>
+                    <td>Table Cell 2</td>
+                    <td>Table Cell 3</td>
+                    <td>Table Cell 4</td>
+                    <td>Table Cell 5</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="text__code">
-            <header><h2>Code</h2></header>
+            <header>
+              <h2>Code</h2>
+            </header>
             <div>
               <p><strong>Keyboard input:</strong> <kbd>Cmd</kbd></p>
               <p>
@@ -347,15 +347,16 @@ P R E F O R M A T T E D T E X T
   @ A B C D E F G H I J K L M N O
   P Q R S T U V W X Y Z [ \ ] ^ _
   ` a b c d e f g h i j k l m n o
-  p q r s t u v w x y z { | } ~ </pre
-              >
+  p q r s t u v w x y z { | } ~ </pre>
             </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="text__inline">
-            <header><h2>Inline elements</h2></header>
+            <header>
+              <h2>Inline elements</h2>
+            </header>
             <div>
               <p><a href="#!">This is a text link</a>.</p>
               <p>
@@ -389,10 +390,7 @@ P R E F O R M A T T E D T E X T
                 <abbr title="HyperText Markup Language">HTML</abbr>
               </p>
               <p>
-                <q
-                  cite="https://developer.mozilla.org/en-US/docs/HTML/Element/q"
-                  >This text is a short inline quotation.</q
-                >
+                <q cite="https://developer.mozilla.org/en-US/docs/HTML/Element/q">This text is a short inline quotation.</q>
               </p>
               <p><cite>This is a citation.</cite></p>
               <p>The <dfn>dfn element</dfn> indicates a definition.</p>
@@ -411,15 +409,15 @@ P R E F O R M A T T E D T E X T
             </footer>
           </article>
           <article id="text__comments">
-            <header><h2>HTML Comments</h2></header>
+            <header>
+              <h2>HTML Comments</h2>
+            </header>
             <div>
               <p>
                 There is comment here:
                 <!--This comment should not be displayed-->
               </p>
-              <p>
-                There is a comment spanning multiple tags and lines below here.
-              </p>
+              <p>There is a comment spanning multiple tags and lines below here.</p>
               <!--<p><a href="#!">This is a text link. But it should not be displayed in a comment</a>.</p>
               <p><strong>Strong is used to indicate strong importance. But, it should not be displayed in a comment</strong></p>
               <p><em>This text has added emphasis. But, it should not be displayed in a comment</em></p>-->
@@ -430,12 +428,18 @@ P R E F O R M A T T E D T E X T
           </article>
         </section>
         <section id="embedded">
-          <header><h1>Embedded content</h1></header>
+          <header>
+            <h1>Embedded content</h1>
+          </header>
           <article id="embedded__images">
-            <header><h2>Images</h2></header>
+            <header>
+              <h2>Images</h2>
+            </header>
             <div>
               <h3>Plain <code>&lt;img&gt;</code> element</h3>
-              <p><img src="https://picsum.photos/480/480" alt="Photo" /></p>
+              <p>
+                <img src="https://picsum.photos/480/480" alt="Photo" />
+              </p>
               <h3>
                 <code>&lt;figure&gt;</code> element with
                 <code>&lt;img&gt;</code> element
@@ -458,10 +462,7 @@ P R E F O R M A T T E D T E X T
               </h3>
               <figure>
                 <picture>
-                  <source
-                    srcset="https://picsum.photos/800/800"
-                    media="(min-width: 800px)"
-                  />
+                  <source srcset="https://picsum.photos/800/800" media="(min-width: 800px)" />
                   <img src="https://picsum.photos/420/420" alt="Photo" />
                 </picture>
               </figure>
@@ -471,48 +472,66 @@ P R E F O R M A T T E D T E X T
             </footer>
           </article>
           <article id="embedded__bgimages">
-            <header><h2>Background images</h2></header>
-            <div
-              style="
-                background-image: url(&quot;https://picsum.photos/300/300&quot;);
-                width: 300px;
-                height: 300px;
-              "
-            ></div>
+            <header>
+              <h2>Background images</h2>
+            </header>
+            <div style="background-image: url(&quot;https://picsum.photos/300/300&quot;);
+                        width: 300px;
+                        height: 300px"></div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__audio">
-            <header><h2>Audio</h2></header>
-            <div><audio controls="">audio</audio></div>
+            <header>
+              <h2>Audio</h2>
+            </header>
+            <div>
+              <audio controls="">audio</audio>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__video">
-            <header><h2>Video</h2></header>
-            <div><video controls="">video</video></div>
+            <header>
+              <h2>Video</h2>
+            </header>
+            <div>
+              <video controls="">
+                video
+              </video>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__canvas">
-            <header><h2>Canvas</h2></header>
-            <div><canvas>canvas</canvas></div>
+            <header>
+              <h2>Canvas</h2>
+            </header>
+            <div>
+              <canvas>canvas</canvas>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__meter">
-            <header><h2>Meter</h2></header>
-            <div><meter value="2" min="0" max="10">2 out of 10</meter></div>
+            <header>
+              <h2>Meter</h2>
+            </header>
+            <div>
+              <meter value="2" min="0" max="10">2 out of 10</meter>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__progress">
-            <header><h2>Progress: 60%</h2></header>
+            <header>
+              <h2>Progress: 60%</h2>
+            </header>
             <div>
               <progress value="60" max="100">60%</progress>
             </div>
@@ -521,7 +540,9 @@ P R E F O R M A T T E D T E X T
             </footer>
           </article>
           <article id="embedded__svg">
-            <header><h2>Inline SVG</h2></header>
+            <header>
+              <h2>Inline SVG</h2>
+            </header>
             <div>
               <svg width="100px" height="100px">
                 <circle cx="100" cy="100" r="100" fill="#1fa3ec"></circle>
@@ -532,29 +553,43 @@ P R E F O R M A T T E D T E X T
             </footer>
           </article>
           <article id="embedded__iframe">
-            <header><h2>IFrame</h2></header>
-            <div><iframe src="index.html" height="300"></iframe></div>
+            <header>
+              <h2>IFrame</h2>
+            </header>
+            <div>
+              <iframe src="index.html" height="300"></iframe>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__embed">
-            <header><h2>Embed</h2></header>
-            <div><embed src="index.html" height="300" /></div>
+            <header>
+              <h2>Embed</h2>
+            </header>
+            <div>
+              <embed src="index.html" height="300" />
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
           <article id="embedded__object">
-            <header><h2>Object</h2></header>
-            <div><object data="index.html" height="300"></object></div>
+            <header>
+              <h2>Object</h2>
+            </header>
+            <div>
+              <object data="index.html" height="300"></object>
+            </div>
             <footer>
               <p><a href="#top">[Top]</a></p>
             </footer>
           </article>
         </section>
         <section id="forms">
-          <header><h1>Form elements</h1></header>
+          <header>
+            <h1>Form elements</h1>
+          </header>
           <form>
             <fieldset id="forms__input">
               <legend>Input fields</legend>
@@ -564,51 +599,27 @@ P R E F O R M A T T E D T E X T
               </p>
               <p>
                 <label for="input__password">Password</label>
-                <input
-                  id="input__password"
-                  type="password"
-                  placeholder="Type your Password"
-                />
+                <input id="input__password" type="password" placeholder="Type your Password" />
               </p>
               <p>
                 <label for="input__webaddress">Web Address</label>
-                <input
-                  id="input__webaddress"
-                  type="url"
-                  placeholder="https://yoursite.com"
-                />
+                <input id="input__webaddress" type="url" placeholder="https://yoursite.com" />
               </p>
               <p>
                 <label for="input__emailaddress">Email Address</label>
-                <input
-                  id="input__emailaddress"
-                  type="email"
-                  placeholder="name@email.com"
-                />
+                <input id="input__emailaddress" type="email" placeholder="name@email.com" />
               </p>
               <p>
                 <label for="input__phone">Phone Number</label>
-                <input
-                  id="input__phone"
-                  type="tel"
-                  placeholder="(999) 999-9999"
-                />
+                <input id="input__phone" type="tel" placeholder="(999) 999-9999" />
               </p>
               <p>
                 <label for="input__search">Search</label>
-                <input
-                  id="input__search"
-                  type="search"
-                  placeholder="Enter Search Term"
-                />
+                <input id="input__search" type="search" placeholder="Enter Search Term" />
               </p>
               <p>
                 <label for="input__text2">Number Input</label>
-                <input
-                  id="input__text2"
-                  type="number"
-                  placeholder="Enter a Number"
-                />
+                <input id="input__text2" type="number" placeholder="Enter a Number" />
               </p>
               <p>
                 <label for="input__file">File Input</label>
@@ -644,27 +655,22 @@ P R E F O R M A T T E D T E X T
               <legend>Checkboxes</legend>
               <ul>
                 <li>
-                  <label for="checkbox1"
-                    ><input
-                      id="checkbox1"
-                      name="checkbox"
-                      type="checkbox"
-                      checked="checked"
-                    />
-                    Choice A</label
-                  >
+                  <label for="checkbox1">
+                    <input id="checkbox1" name="checkbox" type="checkbox" checked="checked" />
+                    Choice A
+                  </label>
                 </li>
                 <li>
-                  <label for="checkbox2"
-                    ><input id="checkbox2" name="checkbox" type="checkbox" />
-                    Choice B</label
-                  >
+                  <label for="checkbox2">
+                    <input id="checkbox2" name="checkbox" type="checkbox" />
+                    Choice B
+                  </label>
                 </li>
                 <li>
-                  <label for="checkbox3"
-                    ><input id="checkbox3" name="checkbox" type="checkbox" />
-                    Choice C</label
-                  >
+                  <label for="checkbox3">
+                    <input id="checkbox3" name="checkbox" type="checkbox" />
+                    Choice C
+                  </label>
                 </li>
               </ul>
             </fieldset>
@@ -673,27 +679,24 @@ P R E F O R M A T T E D T E X T
               <legend>Radio buttons</legend>
               <ul>
                 <li>
-                  <label for="radio1"
-                    ><input
-                      id="radio1"
-                      name="radio"
-                      type="radio"
-                      checked="checked"
-                    />
-                    Option 1</label
-                  >
+                  <label for="radio1">
+                    <input id="radio1" name="radio" type="radio" checked="checked" />
+                    Option 1
+                  </label>
                 </li>
                 <li>
-                  <label for="radio2"
-                    ><input id="radio2" name="radio" type="radio" /> Option
-                    2</label
-                  >
+                  <label for="radio2">
+                    <input id="radio2" name="radio" type="radio" />
+                    Option
+                    2
+                  </label>
                 </li>
                 <li>
-                  <label for="radio3"
-                    ><input id="radio3" name="radio" type="radio" /> Option
-                    3</label
-                  >
+                  <label for="radio3">
+                    <input id="radio3" name="radio" type="radio" />
+                    Option
+                    3
+                  </label>
                 </li>
               </ul>
             </fieldset>
@@ -702,12 +705,10 @@ P R E F O R M A T T E D T E X T
               <legend>Textareas</legend>
               <p>
                 <label for="textarea">Textarea</label>
-                <textarea
-                  id="textarea"
-                  rows="8"
-                  cols="48"
-                  placeholder="Enter your message here"
-                ></textarea>
+                <textarea id="textarea"
+                          rows="8"
+                          cols="48"
+                          placeholder="Enter your message here"></textarea>
               </p>
             </fieldset>
             <p><a href="#top">[Top]</a></p>
@@ -739,21 +740,11 @@ P R E F O R M A T T E D T E X T
               </p>
               <p>
                 <label for="idt">Time input</label>
-                <input
-                  type="time"
-                  id="idt"
-                  name="idt"
-                  min="00:00"
-                  max="24:00"
-                />
+                <input type="time" id="idt" name="idt" min="00:00" max="24:00" />
               </p>
               <p>
                 <label for="idtl">Datetime-local input</label>
-                <input
-                  type="datetime-local"
-                  id="idtl"
-                  value="1970-01-01T00:00"
-                />
+                <input type="datetime-local" id="idtl" value="1970-01-01T00:00" />
               </p>
               <p>
                 <label for="idl">Datalist</label>
@@ -792,6 +783,32 @@ P R E F O R M A T T E D T E X T
         </p>
       </footer>
     </div>
-<footer><a href="/debug">Debug</a></footer>
+    <footer>
+      <a href="/debug">Debug</a>
+    </footer>
   </body>
+  <!--
+Copyright (c) Sid
+Copyright (c) Chris Bracco
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </html>

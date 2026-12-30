@@ -1,5 +1,5 @@
 {% set root_path = "." -%}
-<!doctype html>
+<!DOCTYPE html>
 <!--
 ################
 Changed by: Crush:gpt-6.1-sol:default
@@ -12,37 +12,45 @@ First run with copier, processes blocks other than in main.
 Second run, this acts like a regular jinja template processed by python.
 -->
 <html lang="en">
-<head>
-  {% include "includes/head.html.jinja" %}
-  <title>{{ name | e }}</title>
-</head>
-<body>
-  <header>
-    <h1>{{ name | e }}</h1>
-    <p>{{ description | e }}</p>
-  </header>
-  <main>
-    {% raw %}{% for name, paths in sections.items() %}
-    {% if paths %}
-    <section>
-      <h2>{{ name }}</h2>
-      <ul class="cards" role="list">
-        {% for page in paths %}
-        <li>
-          <article>
-            <h3>{{ page.title }}</h3>
-            {% if page.description %}
-            <p>{{ page.description }}</p>
-            {% endif %}
-            <a class="button" href="{{ page.path }}">Open {{ page.title }}</a>
-          </article>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-    {% endfor %}{% endraw %}
-  </main>
-<footer><a href="/debug">Debug</a></footer>
-</body>
+  <head>
+    {% include "includes/head.html.jinja" %}
+    <title>{{ name | e }}</title>
+    <meta name="description" content="Index page of {{ name | e }}" />
+  </head>
+  <body>
+    <header>
+      <h1>{{ name | e }}</h1>
+      <p>{{ description | e }}</p>
+    </header>
+    <main>
+      {% raw %}{% set site_name = {% endraw %}{{ name | tojson }}{% raw %} %}
+      {% for name, paths in sections.items() %}
+        {% if paths %}
+          <section>
+            <h2>{{ name }}</h2>
+            <ul class="cards" role="list">
+              {% for page in paths %}
+                {% set card_title = page.title.removesuffix(' | ' ~ site_name) %}
+                <li>
+                  <article>
+                    <h3>{{ card_title }}</h3>
+                    {% if page.description %}
+                      <p>{{ page.description }}</p>
+                    {% endif %}
+                    <a class="button"
+                       href="{{ page.path }}"
+                       aria-label="Open tool: {{ card_title }}">Open tool</a>
+                  </article>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endfor %}
+      {% endraw %}
+    </main>
+    <footer>
+      <a href="/debug">Debug</a>
+    </footer>
+  </body>
 </html>

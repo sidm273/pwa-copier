@@ -1,13 +1,17 @@
 {% set root_path = ".." -%}
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     {% include "includes/head.html.jinja" %}
     <title>Offline | {{ name | e }}</title>
+    <meta name="description" content="Offline fallback page for {{ name | e }}" />
   </head>
   <body>
     <header>
       <h1>You are offline!</h1>
     </header>
   </body>
+  <footer>
+    <a href="/debug">Debug</a>
+  </footer>
 </html>

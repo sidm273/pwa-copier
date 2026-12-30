@@ -1,6 +1,6 @@
 {% set root_path = ".." -%}
 {% set inline_styles = true -%}
-<!doctype html>
+<!DOCTYPE html>
 <!--
 ################
 Changed by: Crush:gpt-6.1-sol:default
@@ -16,7 +16,9 @@ HUMAN VERIFICATION: lgtm
     <header>
       <h1>{{ short_name | e }} debug</h1>
       <p id="net" role="status"></p>
-      <nav><a href="{{ root_path }}/">Back to app</a></nav>
+      <nav>
+        <a href="{{ root_path }}/">Back to app</a>
+      </nav>
     </header>
     <main>
       <div class="actions">
@@ -25,21 +27,25 @@ HUMAN VERIFICATION: lgtm
       </div>
       <section>
         <h2>Service worker</h2>
-        <dl id="sw"></dl>
+        <dl id="sw">
+        </dl>
       </section>
       <section>
         <h2>Offline cache</h2>
         <progress id="warm-bar" max="100" aria-label="Frontend files cached"></progress>
         <p id="warm-text" class="muted"></p>
-        <dl id="checks"></dl>
+        <dl id="checks">
+        </dl>
       </section>
       <section>
         <h2>Requests since SW start</h2>
-        <dl id="stats"></dl>
+        <dl id="stats">
+        </dl>
       </section>
       <section>
         <h2>Storage</h2>
-        <dl id="storage"></dl>
+        <dl id="storage">
+        </dl>
       </section>
       <section>
         <h2>Caches</h2>
@@ -50,8 +56,6 @@ HUMAN VERIFICATION: lgtm
         <pre id="log" class="muted">Waiting for service worker…</pre>
       </section>
     </main>
-    <script type="module">
-      {% include "template/debug/debug.js.jinja" %}
-    </script>
+    <script type="module">{% include "template/debug/debug.js.jinja" %}</script>
   </body>
 </html>

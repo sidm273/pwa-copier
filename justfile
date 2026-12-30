@@ -1,3 +1,8 @@
+################
+# Changed by: Crush:gpt-6.1-sol:default
+# HUMAN VERIFICATION: lgtm
+################
+
 default:
     just --choose
 
@@ -15,13 +20,24 @@ generate directory="_site":
 browser browser="webkit" url="http://127.0.0.1:8765":
     playwright-cli --session=pwa-template open {{ quote(url) }} --browser={{ quote(browser) }}
 
+# Check worker routing, cleanup, and optional debug reporting.
+test-sw url="http://127.0.0.1:8765/" *args:
+    uv run scripts/test_browser.py {{ quote(url) }} --browser chromium --check worker {{ args }}
+
+# Check debug page error handling, refresh coordination, and log limits.
+test-debug url="http://127.0.0.1:8765/" *args:
+    uv run scripts/test_browser.py {{ quote(url) }} --browser chromium --check debug {{ args }}
+
+test-offline url="http://127.0.0.1:8765/" *args:
+    uv run scripts/test_browser.py {{ quote(url) }} --browser chromium --check offline {{ args }}
+
 # Check desktop layouts
-test-browser browser="webkit" url="http://127.0.0.1:8765/":
-    uv run scripts/test_browser.py {{ quote(url) }} --browser {{ quote(browser) }}
+test-browser browser="webkit" url="http://127.0.0.1:8765/" *args:
+    uv run scripts/test_browser.py {{ quote(url) }} --browser {{ quote(browser) }} {{ args }}
 
 # Check iPhone 15 layouts in WebKit.
-test-iphone url="http://127.0.0.1:8765/":
-    uv run scripts/test_browser.py {{ quote(url) }} --browser webkit --device "iPhone 15"
+test-iphone url="http://127.0.0.1:8765/" *args:
+    uv run scripts/test_browser.py {{ quote(url) }} --browser webkit --device "iPhone 15" {{ args }}
 
 # Install dependencies on new machine
 install_deps:
@@ -30,6 +46,14 @@ install_deps:
     brew install agent-browser playwright-cli
     agent-browser install
     playwright-cli install-browser
+
+format: format-md format-html
+
+format-md *args:
+    rumdl fmt --include '**/*.md.jinja' {{ args }} template
+
+format-html mode="--reformat --warn":
+    uvx djlint --profile jinja --indent 2 {{ mode }} includes/*.html.jinja template/*.html.jinja template/debug/*.html.jinja template/templates/*.html*.jinja
 
 # Lint workflow
 _zizmor:

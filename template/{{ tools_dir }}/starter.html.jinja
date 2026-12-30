@@ -1,0 +1,19 @@
+{% set root_path = ".." -%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include "includes/head.html.jinja" %}
+    <title>A minimal PWA | {{ name | e }}</title>
+    <meta name="description"
+          content="An introductory tool. This tool is a part of {{ name | e }}" />
+  </head>
+  <body>
+    <header>
+      <h1>Minimal Page</h1>
+      <p>This is a minimal page.</p>
+    </header>
+    <footer>
+      <a href="/debug">Debug</a>
+    </footer>
+  </body>
+</html>
