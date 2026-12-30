@@ -1,0 +1,256 @@
+// ################
+// Changed by: Crush:gpt-6.1-sol:default
+// HUMAN VERIFICATION: FIXME TODO lgtm
+// ################
+// Async coordination and DOM guidance: Modern Web Guidance, JavaScript guide.
+const $ = (id) => document.getElementById(id);
+const mb = (b) => `${(b / 1e6).toFixed(1)} MB`;
+const sw = navigator.serviceWorker;
+const CACHE_PREFIX = {{ (short_name ~ '-') | tojson }};
+const isPWACache = (name) => name.startsWith(CACHE_PREFIX);
+const reg = async () => (sw ? sw.getRegistration() : undefined);
+const post = async (msg) => (await reg())?.active?.postMessage(msg);
+let stats = null;
+
+const dl = (el, rows) =>
+el.replaceChildren(
+  ...rows.flatMap(([k, v, cls]) => [
+    Object.assign(document.createElement("dt"), { textContent: k }),
+    Object.assign(document.createElement("dd"), {
+      textContent: v,
+      className: cls ?? "",
+    }),
+  ]),
+);
+
+const net = () => {
+$("net").textContent = navigator.onLine ? "online" : "offline";
+$("net").className = navigator.onLine ? "ok" : "bad";
+};
+
+async function renderSW() {
+if (!sw)
+  return dl($("sw"), [
+    ["supported", "no (needs https or localhost)", "bad"],
+  ]);
+const r = await reg();
+dl($("sw"), [
+  ["registered", r ? r.scope : "no", r ? "" : "bad"],
+  ["active", r?.active?.state ?? "-", r?.active ? "ok" : ""],
+  ["installing", r?.installing?.state ?? "-"],
+  ["waiting", r?.waiting?.state ?? "-"],
+  [
+    "controls this page",
+    sw.controller ? "yes" : "no (reload)",
+    sw.controller ? "ok" : "bad",
+  ],
+  ["app version", stats?.ver ?? "-"],
+  ["marimo version", stats?.marimo_ver ?? "-"],
+]);
+}
+
+function renderStats() {
+if (!stats) return;
+dl($("stats"), [
+  ["served from cache", stats.hit],
+  ["downloaded", `${stats.net} (${mb(stats.bytes)})`],
+  ["failed", stats.fail, stats.fail ? "bad" : ""],
+  ["in flight", stats.inflight],
+]);
+}
+
+// full frontend file list from jsDelivr (cached by the SW's CacheFirst route)
+let dist;
+const frontend = () =>
+`https://cdn.jsdelivr.net/npm/@marimo-team/frontend@${stats.marimo_ver}`;
+async function frontendFiles() {
+if (dist || !stats) return dist;
+const res = await fetch(
+  `https://data.jsdelivr.com/v1/packages/npm/@marimo-team/frontend@${stats.marimo_ver}?structure=flat`,
+  { signal: AbortSignal.timeout(10000) },
+);
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+dist = (await res.json()).files.filter((f) =>
+  f.name.startsWith("/dist/"),
+);
+return dist;
+}
+function renderProgress(all) {
+if (!dist)
+  return ($("warm-text").textContent =
+    "frontend file list not available yet");
+const n = dist.filter((f) => all.has(frontend() + f.name)).length;
+$("warm-bar").value = (100 * n) / dist.length;
+$("warm-text").textContent =
+  `frontend files cached: ${n}/${dist.length}${n === dist.length ? " · complete ✓" : ""}`;
+}
+
+async function renderStorage() {
+if (!navigator.storage?.estimate)
+  return dl($("storage"), [["estimate", "unsupported"]]);
+const { usage, quota } = await navigator.storage.estimate();
+const persisted = await navigator.storage.persisted?.();
+dl($("storage"), [
+  ["used", `${mb(usage)} of ${mb(quota)}`],
+  [
+    "persistent",
+    persisted ? "yes" : "no (browser may evict under pressure)",
+    persisted ? "ok" : "",
+  ],
+]);
+}
+
+// what the app needs offline, matched against every cached URL
+const CHECKS = [
+[
+  "pages",
+  (u) =>
+    u.origin === location.origin && /(\.html|\/)$/.test(u.pathname),
+],
+[
+  "marimo frontend",
+  (u) => u.pathname.includes("/@marimo-team/frontend@"),
+],
+[
+  "Pyodide runtime (wasm)",
+  (u) => u.pathname.endsWith("pyodide.asm.wasm"),
+],
+["Python stdlib", (u) => u.pathname.endsWith("python_stdlib.zip")],
+[
+  "Pyodide packages",
+  (u) =>
+    u.pathname.includes("/pyodide/") && u.pathname.endsWith(".whl"),
+],
+["PyPI wheels", (u) => u.hostname === "files.pythonhosted.org"],
+];
+const open = new Set();
+async function renderCaches() {
+const counts = CHECKS.map(() => 0);
+const blocks = [];
+const all = new Set();
+await runCheck("Frontend file list", frontendFiles);
+for (const name of (await caches.keys()).filter(isPWACache)) {
+  const urls = (await (await caches.open(name)).keys()).map(
+    (r) => r.url,
+  );
+  urls.forEach((u) => all.add(u));
+  for (const url of urls) {
+    const u = new URL(url);
+    CHECKS.forEach(([, test], i) => test(u) && counts[i]++);
+  }
+  const d = document.createElement("details");
+  d.open = open.has(name);
+  d.ontoggle = () => (d.open ? open.add(name) : open.delete(name));
+  d.innerHTML = `<summary></summary><pre></pre>`;
+  d.querySelector("summary").textContent =
+    `${name} — ${urls.length} entries`;
+  d.querySelector("pre").textContent = urls.join("\n");
+  blocks.push(d);
+}
+$("caches").replaceChildren(
+  ...(blocks.length
+    ? blocks
+    : [
+	Object.assign(document.createElement("p"), {
+	  textContent: "no caches",
+	  className: "muted",
+	}),
+      ]),
+);
+renderProgress(all);
+dl(
+  $("checks"),
+  CHECKS.map(([label], i) => [
+    label,
+    counts[i] ? `${counts[i]} cached` : "missing",
+    counts[i] ? "ok" : "bad",
+  ]),
+);
+}
+
+const logEl = $("log");
+const fmt = ({ t, msg }) => `${new Date(t).toLocaleTimeString()}  ${msg}`;
+const MAX_LOG_ENTRIES = 300;
+let logEntries = [];
+const addLog = (entries, replace = false) => {
+const stick =
+  logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 4;
+logEntries = (replace ? entries : logEntries.concat(entries))
+  .slice(-MAX_LOG_ENTRIES);
+logEl.classList.remove("muted");
+logEl.textContent = logEntries.map(fmt).join("\n") + "\n";
+if (stick) logEl.scrollTop = logEl.scrollHeight;
+};
+
+async function runCheck(label, action) {
+try {
+  await action();
+} catch (error) {
+  addLog([{ t: Date.now(), msg: `${label}: ${error?.message ?? error}` }]);
+}
+}
+
+let refreshPromise = null;
+let refreshRequested = false;
+function refreshDetails() {
+refreshRequested = true;
+if (refreshPromise) return refreshPromise;
+refreshPromise = (async () => {
+  do {
+    refreshRequested = false;
+    await Promise.all([
+      runCheck("Service worker", renderSW),
+      runCheck("Storage", renderStorage),
+      runCheck("Caches", renderCaches),
+    ]);
+  } while (refreshRequested);
+})().finally(() => { refreshPromise = null; });
+return refreshPromise;
+}
+
+if ("BroadcastChannel" in self) {
+let lastWarm = 0;
+new BroadcastChannel(`${CACHE_PREFIX}sw`).onmessage = ({ data }) => {
+  if (data.stats) {
+    const first = !stats;
+    stats = data.stats;
+    renderStats();
+    if (first) refreshDetails();
+  }
+  if (data.logs) addLog(data.logs, true);
+  if (data.entry) addLog([data.entry]);
+  // refresh cache listing while downloads progress (at most every 2 s)
+  if (Date.now() - lastWarm > 2000)
+    ((lastWarm = Date.now()), refreshDetails());
+};
+}
+
+const refresh = async () => {
+net();
+await Promise.all([
+  runCheck("Status request", () => post({ type: "status" })),
+  refreshDetails(),
+]);
+};
+
+$("b-clear").onclick = () => runCheck("Clear caches", async () => {
+if (
+  !confirm(
+    "Delete PWA caches? The app will re-download its files on next visit.",
+  )
+)
+  return;
+for (const name of (await caches.keys()).filter(isPWACache)) {
+  await caches.delete(name);
+}
+await refresh();
+});
+$("b-unregister").onclick = () => runCheck("Unregister worker", async () => {
+if (!confirm("Unregister the service worker?")) return;
+await (await reg())?.unregister();
+await refresh();
+});
+addEventListener("online", net);
+addEventListener("offline", net);
+sw?.addEventListener("controllerchange", refresh);
+refresh();

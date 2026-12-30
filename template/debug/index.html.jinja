@@ -1,0 +1,57 @@
+{% set root_path = ".." -%}
+{% set inline_styles = true -%}
+<!doctype html>
+<!--
+################
+Changed by: Crush:gpt-6.1-sol:default
+HUMAN VERIFICATION: lgtm
+################
+-->
+<html lang="en">
+  <head>
+    {% include "includes/head.html.jinja" %}
+    <title>{{ short_name | e }} debug</title>
+  </head>
+  <body class="debug">
+    <header>
+      <h1>{{ short_name | e }} debug</h1>
+      <p id="net" role="status"></p>
+      <nav><a href="{{ root_path }}/">Back to app</a></nav>
+    </header>
+    <main>
+      <div class="actions">
+        <button id="b-clear" type="button" class="bad">Clear caches</button>
+        <button id="b-unregister" type="button" class="bad">Unregister SW</button>
+      </div>
+      <section>
+        <h2>Service worker</h2>
+        <dl id="sw"></dl>
+      </section>
+      <section>
+        <h2>Offline cache</h2>
+        <progress id="warm-bar" max="100" aria-label="Frontend files cached"></progress>
+        <p id="warm-text" class="muted"></p>
+        <dl id="checks"></dl>
+      </section>
+      <section>
+        <h2>Requests since SW start</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section>
+        <h2>Storage</h2>
+        <dl id="storage"></dl>
+      </section>
+      <section>
+        <h2>Caches</h2>
+        <div id="caches"></div>
+      </section>
+      <section>
+        <h2>Live log</h2>
+        <pre id="log" class="muted">Waiting for service worker…</pre>
+      </section>
+    </main>
+    <script type="module">
+      {% include "template/debug/debug.js.jinja" %}
+    </script>
+  </body>
+</html>
