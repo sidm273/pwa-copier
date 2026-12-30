@@ -2,8 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="{{ description | e }}" />
 <meta name="apple-mobile-web-app-title" content="{{ short_name | e }}" />
-<link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/simple.css" />
-<link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/custom.css" />
 <link rel="icon" href="{{ root_path }}/favicon.ico" />
 <link
   rel="icon"
@@ -15,6 +13,16 @@
   href="{{ root_path }}/{{ icons_dir }}/apple-touch-icon.png"
 />
 <link rel="manifest" href="{{ root_path }}/site.webmanifest" />
+
+{% if inline_styles | default(true) %}
+<style>
+{% include "template/{{ css_dir }}/simple.css" %}
+{% include "template/{{ css_dir }}/custom.css" %}
+</style>
+{% else %}
+<link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/simple.css" />
+<link rel="stylesheet" href="{{ root_path }}/{{ css_dir }}/custom.css" />
+{% endif %}
 
 <!--
 Service worker: registration.
