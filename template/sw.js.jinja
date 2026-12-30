@@ -1,0 +1,154 @@
+// ################
+// Changed by: Crush:gpt-6.1-sol:default
+// HUMAN VERIFICATION: meh, lgtm
+// ################
+
+// Sources: https://developer.chrome.com/docs/workbox/caching-resources-during-runtime
+// https://developer.chrome.com/docs/workbox/modules/workbox-core
+importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.4.0/workbox-sw.js');
+
+// 1. Settings
+
+const VERSION = '0.0.1'; // Bump on re-export to replace the runtime caches.
+const SCOPE = new URL(self.registration.scope);
+const CACHE_PREFIX = {{ (short_name ~ '-') | tojson }};
+const ASSET_CACHE = `${CACHE_PREFIX}assets-${VERSION}`;
+const PAGE_CACHE = `${CACHE_PREFIX}pages-${VERSION}`;
+const CDN_HOSTS = new Set([
+  'cdn.jsdelivr.net',
+  'data.jsdelivr.com',
+]);
+
+const { registerRoute } = workbox.routing;
+const { CacheFirst, NetworkFirst } = workbox.strategies;
+const { CacheableResponsePlugin } = workbox.cacheableResponse;
+
+// 2. Debugging: comment out only the createDebugReporting() call to disable it.
+let debugging = { plugins: [], log() {} };
+debugging = createDebugReporting();
+
+// 3. Lifecycle: preserve immediate takeover, with no install-time precache.
+async function deleteOldRuntimeCaches() {
+  const cacheNames = await caches.keys();
+  for (const name of cacheNames) {
+    const isRuntimeCache = name.startsWith(`${CACHE_PREFIX}assets-`)
+      || name.startsWith(`${CACHE_PREFIX}pages-`);
+    if (isRuntimeCache && name !== ASSET_CACHE && name !== PAGE_CACHE) {
+      await caches.delete(name);
+      debugging.log(`Deleted old cache ${name}`);
+    }
+  }
+}
+
+// Workbox's skipWaiting wrapper is deprecated; use the platform method.
+self.skipWaiting();
+workbox.core.clientsClaim();
+self.addEventListener('activate', (event) => {
+  event.waitUntil(deleteOldRuntimeCaches());
+});
+
+// 4. Routing: CDN dependencies use the cache; local files prefer fresh data.
+// registerRoute also enables Workbox's built-in CACHE_URLS message handler.
+registerRoute(
+  ({ url }) => CDN_HOSTS.has(url.hostname),
+  new CacheFirst({
+    cacheName: ASSET_CACHE,
+    plugins: [new CacheableResponsePlugin({ statuses: [0, 200] }), ...debugging.plugins],
+  }),
+);
+
+registerRoute(
+  ({ url }) => url.origin === SCOPE.origin && url.pathname.startsWith(SCOPE.pathname),
+  new NetworkFirst({ cacheName: PAGE_CACHE, plugins: debugging.plugins }),
+);
+
+// 5. Debug implementation: status messages and Workbox reporting hooks.
+function createDebugReporting() {
+  const STATUS_INTERVAL_MS = 250;
+  const MAX_LOG_ENTRIES = 300;
+  const statusChannel = new BroadcastChannel(`${CACHE_PREFIX}sw`);
+  const stats = {
+    ver: VERSION,
+    scope: SCOPE.href,
+    cacheName: ASSET_CACHE,
+    pageCacheName: PAGE_CACHE,
+    hit: 0,
+    net: 0,
+    fail: 0,
+    bytes: 0,
+    inflight: 0,
+  };
+  const logs = [];
+  let statusTimer = null;
+
+  function scheduleStatusUpdate() {
+    if (statusTimer !== null) return;
+    statusTimer = setTimeout(() => {
+      statusTimer = null;
+      statusChannel.postMessage({ stats });
+    }, STATUS_INTERVAL_MS);
+  }
+
+  function log(message) {
+    const entry = { t: Date.now(), msg: message };
+    logs.push(entry);
+    if (logs.length > MAX_LOG_ENTRIES) logs.shift();
+    statusChannel.postMessage({ entry, stats });
+  }
+
+  function formatBytes(bytes) {
+    return bytes < 1e6
+      ? `${Math.round(bytes / 1e3)} kB`
+      : `${(bytes / 1e6).toFixed(1)} MB`;
+  }
+
+  function handleStatusRequest(event) {
+    if (event.data?.type !== 'status') return;
+    const replyPort = event.ports[0];
+    if (replyPort) {
+      replyPort.postMessage(stats);
+    } else {
+      statusChannel.postMessage({ stats, logs });
+    }
+  }
+
+  const reportingPlugin = {
+    async cachedResponseWillBeUsed({ cachedResponse }) {
+      if (cachedResponse) {
+        stats.hit++;
+        scheduleStatusUpdate();
+      }
+      return cachedResponse;
+    },
+
+    async requestWillFetch({ request }) {
+      stats.inflight++;
+      scheduleStatusUpdate();
+      return request;
+    },
+
+    async fetchDidSucceed({ request, response }) {
+      // Content-Length is only an estimate; opaque responses expose no headers.
+      const bytes = Number(response.headers.get('content-length')) || 0;
+      stats.inflight--;
+      stats.net++;
+      stats.bytes += bytes;
+      if (!response.ok && response.type !== 'opaque') {
+        stats.fail++;
+        log(`HTTP ${response.status} ${request.url}`);
+      } else {
+        log(`Downloaded ${request.url}${bytes ? ` (${formatBytes(bytes)})` : ''}`);
+      }
+      return response;
+    },
+
+    async fetchDidFail({ request, error }) {
+      stats.inflight--;
+      stats.fail++;
+      log(`Failed ${request.url}${error?.message ? ` — ${error.message}` : ''}`);
+    },
+  };
+
+  self.addEventListener('message', handleStatusRequest);
+  return { plugins: [reportingPlugin], log };
+}

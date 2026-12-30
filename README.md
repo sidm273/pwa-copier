@@ -67,3 +67,8 @@ I have used code from the following projects in this repository.
   developer account for deploying to App store contributed significantly.
 - [Eruda](https://eruda.liriliri.io/): Debug console for mobile browsers. Might
   use in future.
+
+## Notes
+
+- Issue with agent skill:
+  <https://github.com/GoogleChrome/modern-web-guidance-src/issues/3850>

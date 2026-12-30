@@ -15,3 +15,23 @@
   href="{{ root_path }}/{{ icons_dir }}/apple-touch-icon.png"
 />
 <link rel="manifest" href="{{ root_path }}/site.webmanifest" />
+
+<!--
+Service worker: registration.
+Source: https://developer.chrome.com/docs/workbox/service-worker-lifecycle?hl=en#registration
+-->
+<script>
+  // Don't register the service worker
+  // until the page has fully loaded
+  window.addEventListener('load', () => {
+    // Is service worker available?
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register({{ (root_path ~ '/sw.js') | tojson }}).then(() => {
+        console.log('Service worker registered!');
+      }).catch((error) => {
+        console.warn('Error registering service worker:');
+        console.warn(error);
+      });
+    }
+  });
+</script>
