@@ -49,8 +49,6 @@ Second run, this acts like a regular jinja template processed by python.
       {% endfor %}
       {% endraw %}
     </main>
-    <footer>
-      <a href="debug">Debug</a>
-    </footer>
+    {% include "includes/footer.html.jinja" %}
   </body>
 </html>
