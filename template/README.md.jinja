@@ -10,3 +10,22 @@ This is source for {{ name }} ({{ short_name }}).
 
 Use `templates/cust_index.html` for a custom index. You also need to change
 `scripts/build.py` to disable overwriting your custom index.
+
+## Updating
+
+This repository is generated with [pwa-copier](https://github.com/sidm273/pwa-copier).
+
+To check for any updates in the upstream template, run:
+
+```sh
+just check-update
+```
+
+The actual command to update depends on your specific use case.
+Refer Copier's docs on [update](https://copier.readthedocs.io/en/stable/updating).
+
+For a regular update run,
+
+```sh
+just update
+```

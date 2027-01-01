@@ -67,6 +67,7 @@ I have used code from the following projects in this repository.
   developer account for deploying to App store contributed significantly.
 - [Eruda](https://eruda.liriliri.io/): Debug console for mobile browsers. Might
   use in future.
+- <https://openpwa.net/llms.txt>: Not yet used this, but looks interesting.
 
 ## Notes
 

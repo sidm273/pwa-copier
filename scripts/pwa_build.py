@@ -6,6 +6,10 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["copier>=9,<10", "cyclopts>=3,<5"]
+# [tool.uv]
+# preview-features = true
+# [tool.ty.project-manager]
+# script = "uv"
 # ///
 """Build a dummy PWA using template."""
 
